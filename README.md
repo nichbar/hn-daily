@@ -87,6 +87,18 @@ hn-daily/
 └── pyproject.toml
 ```
 
+## Hugo Site
+
+The bilingual site in `site/` is built from `daily/` (mounted as `content/posts`) with the vendored `hugo-theme-terminal` theme (v4.2.6).
+
+```bash
+# Requires Hugo extended, pinned to 0.173.0 in .github/workflows/deploy.yml
+hugo -s site            # build to site/public
+hugo -s site server      # local preview
+```
+
+Project-specific template overrides live in `site/layouts/partials/` (language switching, `hreflang` alternates, mobile menu).
+
 ## Requirements
 
 - Python 3.10+

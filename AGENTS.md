@@ -15,6 +15,9 @@ python -m hn_daily
 # Run tests
 python -m pytest tests/ -v
 
+# Build the Hugo site (version pinned in .github/workflows/deploy.yml)
+hugo -s site
+
 # Generate the daily digest with Pi agent
 pi --provider anthropic --model deepseek-v4-flash --thinking high --no-session \
   --prompt-template .pi/prompts/daily.md \
@@ -42,6 +45,9 @@ pi --provider anthropic --model deepseek-v4-flash --thinking high --no-session \
 - `daily/` stores the final daily digest posts as `daily/YYYY/MM/YYYY-MM-DD.md` (Chinese) and `daily/YYYY/MM/YYYY-MM-DD.en.md` (English) for the Hugo site
 - `.pi/prompts/daily.md` is the Pi agent prompt used by the scheduled daily digest workflow
 - The Hugo site detects the browser language on first visit and remembers the choice in `localStorage`
+- `site/` is the Hugo site. The `hugo-theme-terminal` theme is vendored into `site/themes/` (not a submodule); project overrides live in `site/layouts/partials/` and shadow the theme's partials
+- Hugo is pinned to an exact version in `.github/workflows/deploy.yml`; bump it there and re-verify with `hugo -s site`
+- Hugo 0.158+ renamed language config keys: use `languages.<lang>.label` / `.locale` in `site/hugo.toml` and `.Language.Label` in templates (`languageName`/`languageCode`/`.Language.LanguageName` are hard errors)
 
 ## Testing
 

@@ -54,8 +54,8 @@
         </div>
 
         {{ if not .Params.showFullContent }}
-          <div style="margin-top: 1rem;">
-            <a class="read-more button inline" href="{{ .RelPermalink }}">{{ $.Site.Params.ReadMore }}</a>
+          <div>
+            <a class="read-more button inline" href="{{ .RelPermalink }}">[{{ $.Site.Params.ReadMore }}]</a>
           </div>
         {{ end }}
       </article>

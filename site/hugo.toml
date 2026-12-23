@@ -28,8 +28,8 @@ enableRobotsTXT = true
 
 [languages]
   [languages.zh]
-    languageName = "中文"
-    languageCode = "zh-cn"
+    label = "中文"
+    locale = "zh-cn"
     title = "Hacker News 日报"
     weight = 1
     copyright = '© 2026 · <a href="https://github.com/nichbar/hn-daily" target="_blank" rel="noopener">GitHub</a>'
@@ -52,8 +52,8 @@ enableRobotsTXT = true
         logoHomeLink = "/"
 
   [languages.en]
-    languageName = "English"
-    languageCode = "en"
+    label = "English"
+    locale = "en"
     title = "Hacker News Daily"
     weight = 2
     copyright = '© 2026 · <a href="https://github.com/nichbar/hn-daily" target="_blank" rel="noopener">GitHub</a>'
